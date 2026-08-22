@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codec Lab | Rust/WASM Encode &amp; Hash Playground</title>
+    <meta
+      name="description"
+      content="A small encode/decode/hash playground that runs entirely in the browser using Rust compiled to WebAssembly. No server, no accounts."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Codec Lab</h1>
+        <p class="subtitle">
+          Base64, hex, URL encoding, hashing, and UUIDs, all computed in your
+          browser by Rust compiled to WebAssembly. Nothing you type here
+          leaves your machine.
+        </p>
+      </header>
+
+      <section class="card" data-codec="base64">
+        <h2>Base64</h2>
+        <div class="field-pair">
+          <label>
+            Text
+            <textarea class="text-input" rows="3" placeholder="Type here…"></textarea>
+          </label>
+          <label>
+            Base64
+            <textarea class="encoded-input" rows="3" placeholder="Or paste base64 here…"></textarea>
+          </label>
+        </div>
+        <p class="error" hidden></p>
+      </section>
+
+      <section class="card" data-codec="hex">
+        <h2>Hex</h2>
+        <div class="field-pair">
+          <label>
+            Text
+            <textarea class="text-input" rows="3" placeholder="Type here…"></textarea>
+          </label>
+          <label>
+            Hex
+            <textarea class="encoded-input" rows="3" placeholder="Or paste hex here…"></textarea>
+          </label>
+        </div>
+        <p class="error" hidden></p>
+      </section>
+
+      <section class="card" data-codec="url">
+        <h2>URL Encoding</h2>
+        <div class="field-pair">
+          <label>
+            Text
+            <textarea class="text-input" rows="3" placeholder="Type here…"></textarea>
+          </label>
+          <label>
+            Percent-encoded
+            <textarea class="encoded-input" rows="3" placeholder="Or paste percent-encoded text here…"></textarea>
+          </label>
+        </div>
+        <p class="error" hidden></p>
+      </section>
+
+      <section class="card" id="hash-card">
+        <h2>Hashes</h2>
+        <label>
+          Text
+          <textarea id="hash-input" rows="3" placeholder="Type here…"></textarea>
+        </label>
+        <div class="hash-row">
+          <span class="hash-label">SHA-256</span>
+          <code id="sha256-output"></code>
+          <button type="button" class="copy-btn" data-target="sha256-output">Copy</button>
+        </div>
+        <div class="hash-row">
+          <span class="hash-label">MD5</span>
+          <code id="md5-output"></code>
+          <button type="button" class="copy-btn" data-target="md5-output">Copy</button>
+        </div>
+      </section>
+
+      <section class="card" id="uuid-card">
+        <h2>UUID v4 Generator</h2>
+        <div class="uuid-row">
+          <code id="uuid-output">Click generate…</code>
+          <button type="button" id="generate-uuid-btn">Generate</button>
+          <button type="button" class="copy-btn" data-target="uuid-output">Copy</button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>
+          Built with Rust + <a href="https://webassembly.org/" target="_blank" rel="noopener">WebAssembly</a>
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
